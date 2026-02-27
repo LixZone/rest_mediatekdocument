@@ -178,8 +178,12 @@ class MyAccessBDD extends AccessBDD {
         // (enlève la dernière virgule)
         $requete = substr($requete, 0, strlen($requete)-1);				
         $champs["id"] = $id;
-        $requete .= " where id=:id;";		
-        return $this->conn->updateBDD($requete, $champs);	        
+        if ($table === "exemplaire") {
+            $requete .= " where id=:id and numero=:numero;";
+        } else {
+            $requete .= " where id=:id;";		
+        }
+        return $this->conn->updateBDD($requete, $champs);       
     }
     
     /**
